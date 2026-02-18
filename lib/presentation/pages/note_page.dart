@@ -49,10 +49,11 @@ class NotePage extends StatelessWidget {
               mainAxisAlignment: .spaceBetween,
               children: [
                 GestureDetector(
-                  onTap: (){
+                  onTap: () {
                     Get.to(SideBarPage());
                   },
-                  child: Icon(CustomIconsFont.sidebarOff, size: 32.r),),
+                  child: Icon(CustomIconsFont.sidebarOff, size: 32.r),
+                ),
                 Icon(CustomIconsFont.hamburgerMenu, size: 32.r),
               ],
             ),
