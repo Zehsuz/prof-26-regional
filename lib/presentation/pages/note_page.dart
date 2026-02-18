@@ -23,18 +23,23 @@ class NotePage extends StatelessWidget {
           mainAxisAlignment: .spaceBetween,
           crossAxisAlignment: .stretch,
           children: [
-            Text(
-              textAlign: .center,
-              'Untitled',
-              style: CustomStyles.nunitoMedium14.copyWith(color: colors.hint),
+            Padding(
+              padding: .only(bottom: 20.h),
+              child: Text(
+                textAlign: .center,
+                'Untitled',
+                style: CustomStyles.nunitoMedium14.copyWith(color: colors.hint),
+              ),
             ),
             Expanded(
               child: TextField(
+                maxLines: null,
                 controller: _text,
                 style: CustomStyles.nunitoMedium18.copyWith(
                   color: colors.textSecondary,
                 ),
                 decoration: InputDecoration(
+                  contentPadding: .zero,
                   enabledBorder: .none,
                   focusedBorder: .none,
                 ),
