@@ -49,6 +49,14 @@ class _AppState extends State<App> {
                 Text(i.key, style: i.value.copyWith(color: colors.text)),
             ],
           ),
+          Column(
+            spacing: 10.h,
+            children: [
+              Text('Icons'),
+              for (var i in CustomIconsFont.iconsList)
+                Icon(i, size: 32.r, color: colors.icon),
+            ],
+          ),
         ];
       },
     );

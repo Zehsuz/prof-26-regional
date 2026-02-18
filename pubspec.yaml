@@ -17,11 +17,23 @@ dev_dependencies:
     sdk: flutter
   flutter_lints: ^6.0.0
 
+icon_font:
+  input_svg_dir: assets/icons/
+  output_font_file: assets/fonts/CustomIconsFont.otf
+
+  output_class_file: lib/src/presentation/typography/custom_icons.dart
+  class_name: CustomIconsFont
+  package: ui_kit
+  format: true
+  font_name: CustomIconsFont
 flutter:
   uses-material-design: true
   assets:
     - assets/icons/
   fonts:
+    - family: CustomIconsFont
+      fonts:
+        - asset: assets/fonts/CustomIconsFont.otf
     - family: Nunito
       fonts:
         - asset: assets/fonts/Nunito-Black.ttf
