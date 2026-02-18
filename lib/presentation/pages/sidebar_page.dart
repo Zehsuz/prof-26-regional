@@ -3,9 +3,17 @@ import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ui_kit/ui_kit.dart';
+import 'package:application/main.dart';
 
-class SideBarPage extends StatelessWidget {
-  SideBarPage({super.key});
+class SideBarPage extends StatefulWidget {
+  const SideBarPage({super.key});
+
+  @override
+  State<SideBarPage> createState() => _SideBarPageState();
+}
+
+class _SideBarPageState extends State<SideBarPage> {
+  String _countsNotes = sideBarUseCase.countNotes;
 
   @override
   Widget build(BuildContext context) {
@@ -22,7 +30,7 @@ class SideBarPage extends StatelessWidget {
           children: [
             Text(
               textAlign: .center,
-              'SIDE BAR',
+              '$_countsNotes files',
               style: CustomStyles.nunitoMedium14.copyWith(color: colors.hint),
             ),
             Row(
