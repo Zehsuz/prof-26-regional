@@ -72,12 +72,49 @@ class _AppState extends State<App> {
                   onPressed: () {},
                 ),
               ),
-              SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: (){}, text: 'Войти',),),
-              SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: null, text: 'Войти',),),
-              SizedBox(width: 336.w, child: CustomButton(type: .error, onPressed: (){}, text: 'Войти',),),
-              SizedBox(width: 336.w, child: CustomButton(type: .simple, onPressed: (){}, text: 'Войти',),),
+              SizedBox(
+                width: 336.w,
+                child: CustomButton(
+                  type: .orange,
+                  onPressed: () {},
+                  text: 'Войти',
+                ),
+              ),
+              SizedBox(
+                width: 336.w,
+                child: CustomButton(
+                  type: .orange,
+                  onPressed: null,
+                  text: 'Войти',
+                ),
+              ),
+              SizedBox(
+                width: 336.w,
+                child: CustomButton(
+                  type: .error,
+                  onPressed: () {},
+                  text: 'Войти',
+                ),
+              ),
+              SizedBox(
+                width: 336.w,
+                child: CustomButton(
+                  type: .simple,
+                  onPressed: () {},
+                  text: 'Войти',
+                ),
+              ),
             ],
           ),
+          Column(spacing: 24.h,
+          children: [
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text',),),
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text',),),
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(text: 'text'), hint: 'text',),),
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text', error: 'error',),),
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text', label: 'text',),),
+            SizedBox(width: 336.w, child: CustomInput(controller: .new(text: 'text'), hint: 'text', label: 'text',),),
+          ],)
         ];
       },
     );
