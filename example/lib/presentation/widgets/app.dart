@@ -17,6 +17,8 @@ class _AppState extends State<App> {
   Widget build(BuildContext context) {
     return MaterialAppWrapper(
       widgets: (context) {
+        final theme = CustomTheme.of(context);
+        final colors = theme.palette;
         return [
           Row(
             mainAxisAlignment: .spaceEvenly,
@@ -37,6 +39,14 @@ class _AppState extends State<App> {
                     Container(width: 100.r, height: 100.r, color: color),
                 ],
               ),
+            ],
+          ),
+          Column(
+            spacing: 10.h,
+            children: [
+              Text('CustomStyles'),
+              for (var i in CustomStyles.styleList.entries)
+                Text(i.key, style: i.value.copyWith(color: colors.text)),
             ],
           ),
         ];
