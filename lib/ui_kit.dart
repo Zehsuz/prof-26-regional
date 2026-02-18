@@ -1,1 +1,3 @@
-export '';
+export 'src/presentation/theme/palette.dart';
+
+
