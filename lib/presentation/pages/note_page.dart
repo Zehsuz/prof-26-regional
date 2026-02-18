@@ -1,5 +1,8 @@
+import 'package:application/presentation/pages/sidebar_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
+import 'package:get/get.dart';
+import 'package:get/get_core/src/get_main.dart';
 import 'package:ui_kit/ui_kit.dart';
 
 class NotePage extends StatelessWidget {
@@ -40,7 +43,11 @@ class NotePage extends StatelessWidget {
             Row(
               mainAxisAlignment: .spaceBetween,
               children: [
-                Icon(CustomIconsFont.sidebarOff, size: 32.r),
+                GestureDetector(
+                  onTap: (){
+                    Get.to(SideBarPage());
+                  },
+                  child: Icon(CustomIconsFont.sidebarOff, size: 32.r),),
                 Icon(CustomIconsFont.hamburgerMenu, size: 32.r),
               ],
             ),
