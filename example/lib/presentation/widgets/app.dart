@@ -114,7 +114,16 @@ class _AppState extends State<App> {
             SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text', error: 'error',),),
             SizedBox(width: 336.w, child: CustomInput(controller: .new(), hint: 'text', label: 'text',),),
             SizedBox(width: 336.w, child: CustomInput(controller: .new(text: 'text'), hint: 'text', label: 'text',),),
-          ],)
+          ],),
+          Column(spacing: 24.h,
+          children: [
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(), hint: '********',),),
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(), hint: '********',),),
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(text: '12345678'), hint: '********',),),
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(), hint: '********', error: 'Введите пароль',),),
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(), hint: '********', label: 'Пароль',),),
+            SizedBox(width: 336.w, child: CustomPasswordInput(controller: .new(text: '12345678'), hint: '********', label: 'Пароль',),),
+          ],),
         ];
       },
     );
