@@ -1,3 +1,4 @@
+import 'package:application/presentation/pages/settings_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -33,7 +34,11 @@ class SideBarPage extends StatelessWidget {
                   },
                   child: Icon(CustomIconsFont.sidebar, size: 32.r),
                 ),
-                Icon(CustomIconsFont.settings, size: 32.r),
+                GestureDetector(
+                    onTap: () {
+                      Get.to(SettingsPage());
+                    },
+                    child: Icon(CustomIconsFont.settings, size: 32.r)),
               ],
             ),
           ],
