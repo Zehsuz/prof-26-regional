@@ -57,6 +57,27 @@ class _AppState extends State<App> {
                 Icon(i, size: 32.r, color: colors.icon),
             ],
           ),
+          Column(
+            spacing: 10.h,
+            children: [
+              SizedBox.square(
+                dimension: 40.r,
+                child: CustomButton(
+                  type: .icon,
+                  icon: Icon(
+                    CustomIconsFont.keyboardBackspace,
+                    color: colors.icon,
+                    size: 24.r,
+                  ),
+                  onPressed: () {},
+                ),
+              ),
+              SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: (){}, text: 'Войти',),),
+              SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: null, text: 'Войти',),),
+              SizedBox(width: 336.w, child: CustomButton(type: .error, onPressed: (){}, text: 'Войти',),),
+              SizedBox(width: 336.w, child: CustomButton(type: .simple, onPressed: (){}, text: 'Войти',),),
+            ],
+          ),
         ];
       },
     );
