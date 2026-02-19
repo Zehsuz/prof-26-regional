@@ -21,10 +21,15 @@ class MediaModel extends BaseModel {
     'file': file,
     'created': created.toIso8601String(),
   };
-  MediaModel.fromJSON(Map<String, dynamic> json): this(
-      id: json['id'],
-      user: json['user'],
-      file: json['file'],
-      created: DateTime.parse(json['created']),
-  );
+
+  static List<MediaModel> fromJSONList(List list) =>
+      list.map((e) => MediaModel.fromJSON(e)).toList();
+
+  MediaModel.fromJSON(Map<String, dynamic> json)
+    : this(
+        id: json['id'],
+        user: json['user'],
+        file: json['file'],
+        created: DateTime.parse(json['created']),
+      );
 }

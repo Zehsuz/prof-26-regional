@@ -168,4 +168,15 @@ class BaseUseCase {
       onError: onError,
     );
   }
+
+  Future<void> getMediaList({
+    required Function(List<MediaModel>) onResponse,
+    required Function(String) onError,
+  }) async {
+    await request(
+      request: () => _client.getMediaList(),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
 }

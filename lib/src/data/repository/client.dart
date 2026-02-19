@@ -122,6 +122,7 @@ class Client implements Repository {
     );
     return .fromJSON(response.data);
   }
+
   @override
   Future<MediaModel> getMedia({required String id}) async {
     Response response = await _dio.get(
@@ -130,11 +131,21 @@ class Client implements Repository {
     );
     return .fromJSON(response.data);
   }
+
   @override
   Future<void> deleteMedia({required String id}) async {
     await _dio.delete(
       '$_collectionsMediaEndpoint/records/$id',
       options: _options,
     );
+  }
+
+  @override
+  Future<List<MediaModel>> getMediaList() async {
+    Response response = await _dio.get(
+      '$_collectionsMediaEndpoint/records',
+      options: _options,
+    );
+    return MediaModel.fromJSONList(response.data['items']);
   }
 }

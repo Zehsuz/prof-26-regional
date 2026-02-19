@@ -30,10 +30,15 @@ abstract interface class Repository {
   Future<void> deleteNote({required String id});
 
   Future<NoteModel> getNote({required String id});
+
   Future<MediaModel> createMedia({
     required String user,
     required MultipartFile file,
   });
+
   Future<MediaModel> getMedia({required String id});
+
   Future<void> deleteMedia({required String id});
+
+  Future<List<MediaModel>> getMediaList();
 }
