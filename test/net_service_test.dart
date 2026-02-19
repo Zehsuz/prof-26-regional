@@ -22,6 +22,7 @@ void onError(String e) => fail(e);
 
 void main() {
   late NoteModel noteModel;
+  late MediaModel mediaModel;
   group('NetService', () {
     test('signUp', () async {
       await _useCase.signup(
@@ -86,6 +87,24 @@ void main() {
         },
         onError: onError,
         id: noteModel.id,
+      );
+    });
+    test('createMedia', () async {
+      await _useCase.createMedia(
+        onResponse: (obj) {
+          onResponse<MediaModel>(obj);
+          mediaModel = obj;
+        },
+        onError: onError,
+        user: _useCase.lastAuth!.record.id,
+        file: .fromString(testString, filename: '$testString.txt'),
+      );
+    });
+    test('getMedia', () async {
+      await _useCase.getMedia(
+        onResponse: onResponse<MediaModel>,
+        onError: onError,
+        id: mediaModel.id,
       );
     });
   });
