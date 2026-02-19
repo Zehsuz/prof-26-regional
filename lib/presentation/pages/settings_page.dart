@@ -43,59 +43,6 @@ class SettingsPage extends StatelessWidget {
                 ),
               ],
             ),
-            Padding(
-              padding: .only(left: 2.w,top: 26.h),
-              child: Container(
-                decoration: BoxDecoration(
-                  color: colors.border,
-                  borderRadius: .circular(10.r),
-                ),
-                child: Column(
-                  mainAxisAlignment: .spaceBetween,
-                  children: [
-                    Padding(
-                      padding: .all(10.r),
-                      child: Row(
-                        spacing: 8.w,
-                        children: [
-                          Icon(
-                            CustomIconsFont.login,
-                            size: 24.r,
-                            color: colors.icon,
-                          ),
-                          Text(
-                            'Authorization',
-                            style: CustomStyles.nunitoMedium18.copyWith(
-                              color: colors.text,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                    Divider(color: colors.block, height: 1.h),
-                    Padding(
-                      padding: .all(10.r),
-                      child: Row(
-                        spacing: 8.w,
-                        children: [
-                          Icon(
-                            CustomIconsFont.ruleFolder,
-                            size: 24.r,
-                            color: colors.icon,
-                          ),
-                          Text(
-                            'Archiving...',
-                            style: CustomStyles.nunitoMedium18.copyWith(
-                              color: colors.text,
-                            ),
-                          ),
-                        ],
-                      ),
-                    ),
-                  ],
-                ),
-              ),
-            ),
           ],
         ),
       ),
