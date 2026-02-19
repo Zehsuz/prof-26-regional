@@ -51,4 +51,17 @@ class BaseUseCase {
       onError: onError,
     );
   }
+
+  Future<void> login({
+    required Function(AuthModel) onResponse,
+    required Function(String) onError,
+    required String identity,
+    required String password,
+  }) async {
+    await request(
+      request: () => _client.login(identity: identity, password: password),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
 }

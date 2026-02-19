@@ -8,4 +8,8 @@ abstract interface class Repository {
     required String password,
     required String passwordConfirm,
   });
+  Future<AuthModel> login({
+    required String identity,
+    required String password,
+  });
 }

@@ -28,12 +28,25 @@ class Client implements Repository {
       '$_collectionsUsersEndpoint/records',
       options: _options,
       data: {
-
-          "email": email,
-          "password": password,
-          "passwordConfirm": passwordConfirm,
-          "emailVisibility": true,
-
+        "email": email,
+        "password": password,
+        "passwordConfirm": passwordConfirm,
+        "emailVisibility": true,
+      },
+    );
+    return .fromJSON(response.data);
+  }
+  @override
+  Future<AuthModel> login({
+    required String identity,
+    required String password,
+  }) async {
+    Response response = await _dio.post(
+      '$_collectionsUsersEndpoint/auth-with-password',
+      options: _options,
+      data: {
+        "identity": identity,
+        "password": password,
       },
     );
     return .fromJSON(response.data);
