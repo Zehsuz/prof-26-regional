@@ -31,5 +31,13 @@ void main() {
         passwordConfirm: password,
       );
     });
+    test('login', () async {
+      await _useCase.login(
+        onResponse: onResponse<AuthModel>,
+        onError: onError,
+        identity: email,
+        password: password,
+      );
+    });
   });
 }
