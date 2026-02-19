@@ -1,4 +1,5 @@
 import 'dart:io';
+import 'dart:typed_data';
 
 import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
@@ -111,6 +112,14 @@ void main() {
       await _useCase.getMediaList(
         onResponse: onResponse<List<MediaModel>>,
         onError: onError,
+      );
+    });
+    test('getMediaFile', () async {
+      await _useCase.getMediaFile(
+        onResponse: onResponse<Uint8List>,
+        onError: onError,
+        id: mediaModel.id,
+        file: mediaModel.file,
       );
     });
     test('deleteMedia', () async {
