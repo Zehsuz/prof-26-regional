@@ -24,4 +24,10 @@ abstract interface class Repository {
     required String text,
     required String id,
   });
+  Future<void> deleteNote({
+    required String id,
+  });
+  Future<NoteModel> getNote({
+    required String id,
+  });
 }

@@ -107,4 +107,28 @@ class BaseUseCase {
       onError: onError,
     );
   }
+  Future<void> deleteNote({
+    required Function(void) onResponse,
+    required Function(String) onError,
+    required String id
+  }) async {
+    await request(
+      request: () =>
+          _client.deleteNote(id: id),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
+  Future<void> getNote({
+    required Function(void) onResponse,
+    required Function(String) onError,
+    required String id
+  }) async {
+    await request(
+      request: () =>
+          _client.getNote(id: id),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
 }

@@ -17,6 +17,7 @@ class Client implements Repository {
   String get _collectionsEndpoint => '/collections';
 
   String get _collectionsUsersEndpoint => '$_collectionsEndpoint/users';
+
   String get _collectionsNotesEndpoint => '$_collectionsEndpoint/notes';
 
   @override
@@ -37,6 +38,7 @@ class Client implements Repository {
     );
     return .fromJSON(response.data);
   }
+
   @override
   Future<AuthModel> login({
     required String identity,
@@ -45,25 +47,22 @@ class Client implements Repository {
     Response response = await _dio.post(
       '$_collectionsUsersEndpoint/auth-with-password',
       options: _options,
-      data: {
-        "identity": identity,
-        "password": password,
-      },
+      data: {"identity": identity, "password": password},
     );
     _lastAuth = .fromJSON(response.data);
     return _lastAuth!;
   }
 
   @override
-  Future<NoteModel> createNote({required String user, required String name, required String text}) async {
+  Future<NoteModel> createNote({
+    required String user,
+    required String name,
+    required String text,
+  }) async {
     Response response = await _dio.post(
       '$_collectionsNotesEndpoint/records',
       options: _options,
-      data: {
-        'user': user,
-        'name': name,
-        'text': text,
-      },
+      data: {'user': user, 'name': name, 'text': text},
     );
     return .fromJSON(response.data);
   }
@@ -73,21 +72,38 @@ class Client implements Repository {
     Response response = await _dio.get(
       '$_collectionsNotesEndpoint/records',
       options: _options,
-
     );
     return NoteModel.fromJSONList(response.data['items']);
   }
 
   @override
-  Future<NoteModel> updateNote({required String user,required String id, required String name, required String text}) async {
+  Future<NoteModel> updateNote({
+    required String user,
+    required String id,
+    required String name,
+    required String text,
+  }) async {
     Response response = await _dio.patch(
       '$_collectionsNotesEndpoint/records/$id',
       options: _options,
-      data: {
-        'user': user,
-        'name': name,
-        'text': text,
-      },
+      data: {'user': user, 'name': name, 'text': text},
+    );
+    return .fromJSON(response.data);
+  }
+
+  @override
+  Future<void> deleteNote({required String id}) async {
+    await _dio.delete(
+      '$_collectionsNotesEndpoint/records/$id',
+      options: _options,
+    );
+  }
+
+  @override
+  Future<NoteModel> getNote({required String id}) async {
+    Response response = await _dio.get(
+      '$_collectionsNotesEndpoint/records/$id',
+      options: _options,
     );
     return .fromJSON(response.data);
   }
