@@ -47,7 +47,7 @@ class SettingsPage extends StatelessWidget {
             CustomButton(
               type: .simple,
               onPressed: () {
-                // Get.to(SettingsProfilePage());
+                Get.to(SettingsProfilePage());
               },
               text: 'Profile settings',
             ),
