@@ -1,4 +1,5 @@
 import 'package:application/presentation/pages/settings_page.dart';
+import 'package:application/presentation/pages/sign_up_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -29,10 +30,24 @@ class _SideBarPageState extends State<SideBarPage> {
           mainAxisAlignment: .spaceBetween,
           crossAxisAlignment: .stretch,
           children: [
-            Text(
-              textAlign: .center,
-              '$_countsNotes files',
-              style: CustomStyles.nunitoMedium14.copyWith(color: colors.hint),
+            Row(
+              mainAxisAlignment: .spaceBetween,
+              children: [
+                Text(
+                  textAlign: .center,
+                  '$_countsNotes files',
+                  style: CustomStyles.nunitoMedium14.copyWith(
+                    color: colors.hint,
+                  ),
+                ),
+                CustomButton(
+                  type: .simple,
+                  onPressed: () {
+                    Get.to(SignUpPage());
+                  },
+                  text: 'Auth',
+                ),
+              ],
             ),
             Container(
               color: colors.block,
