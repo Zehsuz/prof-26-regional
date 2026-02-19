@@ -39,5 +39,14 @@ void main() {
         password: password,
       );
     });
+    test('createNote', () async {
+      await _useCase.createNote(
+        onResponse: onResponse<NoteModel>,
+        onError: onError,
+        user: _useCase.lastAuth!.record.id,
+        name: 'name',
+        text: 'text',
+      );
+    });
   });
 }
