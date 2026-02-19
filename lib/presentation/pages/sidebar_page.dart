@@ -14,6 +14,7 @@ class SideBarPage extends StatefulWidget {
 
 class _SideBarPageState extends State<SideBarPage> {
   String _countsNotes = sideBarUseCase.countNotes;
+  String _nameNote = sideBarUseCase.getNameNote;
 
   @override
   Widget build(BuildContext context) {
@@ -33,6 +34,7 @@ class _SideBarPageState extends State<SideBarPage> {
               '$_countsNotes files',
               style: CustomStyles.nunitoMedium14.copyWith(color: colors.hint),
             ),
+            Container(color: colors.block,child: Text(textAlign: .center, '$_nameNote',style: CustomStyles.nunitoBold32.copyWith(color: colors.text),),),
             Row(
               mainAxisAlignment: .spaceBetween,
               children: [
