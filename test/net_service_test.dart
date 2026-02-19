@@ -21,6 +21,7 @@ void onResponse<T>(dynamic obj) {
 void onError(String e) => fail(e);
 
 void main() {
+  late NoteModel noteModel;
   group('NetService', () {
     test('signUp', () async {
       await _useCase.signup(
@@ -41,7 +42,10 @@ void main() {
     });
     test('createNote', () async {
       await _useCase.createNote(
-        onResponse: onResponse<NoteModel>,
+        onResponse: (obj){
+          onResponse<NoteModel>(obj);
+          noteModel = obj;
+        },
         onError: onError,
         user: _useCase.lastAuth!.record.id,
         name: 'name',
@@ -52,6 +56,16 @@ void main() {
       await _useCase.getNotesList(
         onResponse: onResponse<List<NoteModel>>,
         onError: onError,
+      );
+    });
+    test('updateNote', () async {
+      await _useCase.updateNote(
+        onResponse: onResponse<NoteModel>,
+        onError: onError,
+        user: _useCase.lastAuth!.record.id,
+        id: noteModel.id,
+        name: 'update name',
+        text: 'update text',
       );
     });
   });
