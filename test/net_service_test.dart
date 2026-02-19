@@ -48,5 +48,11 @@ void main() {
         text: 'text',
       );
     });
+    test('getNotesList', () async {
+      await _useCase.getNotesList(
+        onResponse: onResponse<List<NoteModel>>,
+        onError: onError,
+      );
+    });
   });
 }
