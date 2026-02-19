@@ -12,4 +12,9 @@ abstract interface class Repository {
     required String identity,
     required String password,
   });
+  Future<NoteModel> createNote({
+    required String user,
+    required String name,
+    required String text,
+});
 }

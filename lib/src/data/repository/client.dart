@@ -17,6 +17,7 @@ class Client implements Repository {
   String get _collectionsEndpoint => '/collections';
 
   String get _collectionsUsersEndpoint => '$_collectionsEndpoint/users';
+  String get _collectionsNotesEndpoint => '$_collectionsEndpoint/notes';
 
   @override
   Future<UserModel> signup({
@@ -47,6 +48,21 @@ class Client implements Repository {
       data: {
         "identity": identity,
         "password": password,
+      },
+    );
+    _lastAuth = .fromJSON(response.data);
+    return _lastAuth!;
+  }
+
+  @override
+  Future<NoteModel> createNote({required String user, required String name, required String text}) async {
+    Response response = await _dio.post(
+      '$_collectionsNotesEndpoint/records',
+      options: _options,
+      data: {
+        'user': user,
+        'name': name,
+        'text': text,
       },
     );
     return .fromJSON(response.data);

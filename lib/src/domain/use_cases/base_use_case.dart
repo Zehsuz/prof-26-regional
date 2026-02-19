@@ -6,6 +6,8 @@ class BaseUseCase {
 
   BaseUseCase({required Dio dio}) : _client = Client(dio: dio);
 
+  AuthModel? get lastAuth => _client.lastAuth;
+
   Future<void> request<T>({
     required Future<T> Function() request,
     required Function(T) onResponse,
@@ -60,6 +62,20 @@ class BaseUseCase {
   }) async {
     await request(
       request: () => _client.login(identity: identity, password: password),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
+
+  Future<void> createNote({
+    required Function(NoteModel) onResponse,
+    required Function(String) onError,
+    required String user,
+    required String name,
+    required String text,
+  }) async {
+    await request(
+      request: () => _client.createNote(user: user, name: name, text: text),
       onResponse: onResponse,
       onError: onError,
     );
