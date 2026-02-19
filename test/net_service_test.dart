@@ -42,7 +42,7 @@ void main() {
     });
     test('createNote', () async {
       await _useCase.createNote(
-        onResponse: (obj){
+        onResponse: (obj) {
           onResponse<NoteModel>(obj);
           noteModel = obj;
         },
@@ -66,6 +66,26 @@ void main() {
         id: noteModel.id,
         name: 'update name',
         text: 'update text',
+      );
+    });
+    test('getNote', () async {
+      await _useCase.getNote(
+        onResponse: onResponse<NoteModel>,
+        onError: onError,
+        id: noteModel.id,
+      );
+    });
+    test('deleteNote', () async {
+      await _useCase.deleteNote(
+        onResponse: (obj) async {
+          await _useCase.getNote(
+            onResponse: (e) => onError,
+            onError: onResponse<String>,
+            id: noteModel.id,
+          );
+        },
+        onError: onError,
+        id: noteModel.id,
       );
     });
   });
