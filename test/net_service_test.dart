@@ -107,5 +107,18 @@ void main() {
         id: mediaModel.id,
       );
     });
+    test('deleteMedia', () async {
+      await _useCase.deleteMedia(
+        onResponse: (obj) async {
+          await _useCase.getMedia(
+            onResponse: (e) => onError,
+            onError: onResponse<String>,
+            id: mediaModel.id,
+          );
+        },
+        onError: onError,
+        id: mediaModel.id,
+      );
+    });
   });
 }
