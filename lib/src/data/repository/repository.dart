@@ -35,4 +35,5 @@ abstract interface class Repository {
     required MultipartFile file,
   });
   Future<MediaModel> getMedia({required String id});
+  Future<void> deleteMedia({required String id});
 }

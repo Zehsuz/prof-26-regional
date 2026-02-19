@@ -130,4 +130,11 @@ class Client implements Repository {
     );
     return .fromJSON(response.data);
   }
+  @override
+  Future<void> deleteMedia({required String id}) async {
+    await _dio.delete(
+      '$_collectionsMediaEndpoint/records/$id',
+      options: _options,
+    );
+  }
 }

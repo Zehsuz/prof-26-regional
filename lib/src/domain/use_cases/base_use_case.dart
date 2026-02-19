@@ -156,4 +156,16 @@ class BaseUseCase {
       onError: onError,
     );
   }
+
+  Future<void> deleteMedia({
+    required Function(void) onResponse,
+    required Function(String) onError,
+    required String id,
+  }) async {
+    await request(
+      request: () => _client.deleteMedia(id: id),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
 }
