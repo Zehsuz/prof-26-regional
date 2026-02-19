@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:net_service/net_service.dart';
 
@@ -41,4 +43,7 @@ abstract interface class Repository {
   Future<void> deleteMedia({required String id});
 
   Future<List<MediaModel>> getMediaList();
+
+  Future<Uint8List> getMediaFile({required String id, required String file});
+
 }

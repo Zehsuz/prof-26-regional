@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:net_service/net_service.dart';
 
@@ -147,5 +149,17 @@ class Client implements Repository {
       options: _options,
     );
     return MediaModel.fromJSONList(response.data['items']);
+  }
+
+  @override
+  Future<Uint8List> getMediaFile({
+    required String id,
+    required String file,
+  }) async {
+    Response response = await _dio.get(
+      '/files/media/$id/$file',
+      options: Options(responseType: .bytes),
+    );
+    return response.data;
   }
 }

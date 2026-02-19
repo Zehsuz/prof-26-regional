@@ -1,3 +1,5 @@
+import 'dart:typed_data';
+
 import 'package:dio/dio.dart';
 import 'package:net_service/net_service.dart';
 
@@ -175,6 +177,19 @@ class BaseUseCase {
   }) async {
     await request(
       request: () => _client.getMediaList(),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
+
+  Future<void> getMediaFile({
+    required Function(Uint8List) onResponse,
+    required Function(String) onError,
+    required String id,
+    required String file,
+  }) async {
+    await request(
+      request: () => _client.getMediaFile(id: id, file: file),
       onResponse: onResponse,
       onError: onError,
     );
