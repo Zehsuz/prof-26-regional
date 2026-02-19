@@ -1,7 +1,10 @@
+import 'package:application/main.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ui_kit/ui_kit.dart';
+
+import '../widgets/utils.dart';
 
 class LoginPage extends StatelessWidget {
   final _email = TextEditingController();
@@ -93,7 +96,7 @@ class LoginPage extends StatelessWidget {
                 SizedBox(
                   width: 336.w,
                   child: CustomButton(
-                    onPressed: () {},
+                    onPressed: _processLogin,
                     type: .orange,
                     text: 'Войти',
                   ),
@@ -114,6 +117,17 @@ class LoginPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _processLogin() async {
+    await loginUseCase.login(
+      onResponse: (_) {
+        Get.close(3);
+      },
+      onError: (e) => showError(e),
+      email: _email.text,
+      password: _password.text,
     );
   }
 }
