@@ -1,0 +1,41 @@
+import 'package:dio/dio.dart';
+import 'package:net_service/net_service.dart';
+
+class Client implements Repository {
+  final Dio _dio;
+  AuthModel? _lastAuth;
+
+  Client({required Dio dio}) : _dio = dio;
+
+  @override
+  AuthModel? get lastAuth => _lastAuth;
+
+  Options get _options => Options(
+    headers: {if (_lastAuth != null) 'Authorization': _lastAuth!.token},
+  );
+
+  String get _collectionsEndpoint => '/collections';
+
+  String get _collectionsUsersEndpoint => '$_collectionsEndpoint/users';
+
+  @override
+  Future<UserModel> signup({
+    required String email,
+    required String password,
+    required String passwordConfirm,
+  }) async {
+    Response response = await _dio.post(
+      '$_collectionsUsersEndpoint/records',
+      options: _options,
+      data: {
+
+          "email": email,
+          "password": password,
+          "passwordConfirm": passwordConfirm,
+          "emailVisibility": true,
+
+      },
+    );
+    return .fromJSON(response.data);
+  }
+}

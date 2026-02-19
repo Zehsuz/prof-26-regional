@@ -1,0 +1,11 @@
+import 'package:net_service/net_service.dart';
+
+abstract interface class Repository {
+  AuthModel? get lastAuth;
+
+  Future<UserModel> signup({
+    required String email,
+    required String password,
+    required String passwordConfirm,
+  });
+}
