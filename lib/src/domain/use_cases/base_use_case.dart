@@ -107,26 +107,51 @@ class BaseUseCase {
       onError: onError,
     );
   }
+
   Future<void> deleteNote({
     required Function(void) onResponse,
     required Function(String) onError,
-    required String id
+    required String id,
   }) async {
     await request(
-      request: () =>
-          _client.deleteNote(id: id),
+      request: () => _client.deleteNote(id: id),
       onResponse: onResponse,
       onError: onError,
     );
   }
+
   Future<void> getNote({
     required Function(void) onResponse,
     required Function(String) onError,
-    required String id
+    required String id,
   }) async {
     await request(
-      request: () =>
-          _client.getNote(id: id),
+      request: () => _client.getNote(id: id),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
+
+  Future<void> createMedia({
+    required Function(MediaModel) onResponse,
+    required Function(String) onError,
+    required String user,
+    required MultipartFile file,
+  }) async {
+    await request(
+      request: () => _client.createMedia(user: user, file: file),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
+
+  Future<void> getMedia({
+    required Function(MediaModel) onResponse,
+    required Function(String) onError,
+    required String id,
+  }) async {
+    await request(
+      request: () => _client.getMedia(id: id),
       onResponse: onResponse,
       onError: onError,
     );

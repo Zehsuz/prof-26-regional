@@ -20,6 +20,8 @@ class Client implements Repository {
 
   String get _collectionsNotesEndpoint => '$_collectionsEndpoint/notes';
 
+  String get _collectionsMediaEndpoint => '$_collectionsEndpoint/media';
+
   @override
   Future<UserModel> signup({
     required String email,
@@ -103,6 +105,27 @@ class Client implements Repository {
   Future<NoteModel> getNote({required String id}) async {
     Response response = await _dio.get(
       '$_collectionsNotesEndpoint/records/$id',
+      options: _options,
+    );
+    return .fromJSON(response.data);
+  }
+
+  @override
+  Future<MediaModel> createMedia({
+    required String user,
+    required MultipartFile file,
+  }) async {
+    Response response = await _dio.post(
+      '$_collectionsMediaEndpoint/records',
+      options: _options,
+      data: FormData.fromMap({'user': user, 'file': file}),
+    );
+    return .fromJSON(response.data);
+  }
+  @override
+  Future<MediaModel> getMedia({required String id}) async {
+    Response response = await _dio.get(
+      '$_collectionsMediaEndpoint/records/$id',
       options: _options,
     );
     return .fromJSON(response.data);
