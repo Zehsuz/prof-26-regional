@@ -288,6 +288,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "2.0.0"
+  net_service:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: net_service
+      resolved-ref: "44c19880658ecf25f5b3bfcf93bc83653719ef2e"
+      url: "https://gitea.intelligent-system.ru/PROF_RCH_MO_2026/participant_mo_11.git"
+    source: git
+    version: "0.0.1"
   nm:
     dependency: transitive
     description:
