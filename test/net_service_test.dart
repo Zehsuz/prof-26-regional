@@ -1,7 +1,35 @@
+import 'dart:io';
+
+import 'package:dio/dio.dart';
 import 'package:flutter_test/flutter_test.dart';
 
 import 'package:net_service/net_service.dart';
 
-void main() {
+BaseUseCase _useCase = BaseUseCase(
+  dio: Dio(.new(baseUrl: 'http://188.127.227.228:8080/api')),
+);
 
+final testString = DateTime.now().microsecondsSinceEpoch.toString();
+final email = '$testString@gmail.com';
+final password = r'Pa$$w0rd';
+
+void onResponse<T>(dynamic obj) {
+  stdout.writeln(obj.toString());
+  expect(obj, isInstanceOf<T>());
+}
+
+void onError(String e) => fail(e);
+
+void main() {
+  group('NetService', () {
+    test('signUp', () async {
+      await _useCase.signup(
+        onResponse: onResponse<UserModel>,
+        onError: onError,
+        email: email,
+        password: password,
+        passwordConfirm: password,
+      );
+    });
+  });
 }
