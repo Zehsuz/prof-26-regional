@@ -62,10 +62,24 @@ class SettingsProfilePage extends StatelessWidget {
                   Column(
                     spacing: 24.h,
                     children: [
-                      SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: (){}, text: 'Сменить почту',),),
-                      SizedBox(width: 336.w, child: CustomButton(type: .orange, onPressed: (){}, text: 'Сменить пароль',),),
+                      SizedBox(
+                        width: 336.w,
+                        child: CustomButton(
+                          type: .orange,
+                          onPressed: () {},
+                          text: 'Сменить почту',
+                        ),
+                      ),
+                      SizedBox(
+                        width: 336.w,
+                        child: CustomButton(
+                          type: .orange,
+                          onPressed: () {},
+                          text: 'Сменить пароль',
+                        ),
+                      ),
                     ],
-                  )
+                  ),
                 ],
               ),
             ),
