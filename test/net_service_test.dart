@@ -107,6 +107,12 @@ void main() {
         id: mediaModel.id,
       );
     });
+    test('getMediaList', () async {
+      await _useCase.getMediaList(
+        onResponse: onResponse<List<MediaModel>>,
+        onError: onError,
+      );
+    });
     test('deleteMedia', () async {
       await _useCase.deleteMedia(
         onResponse: (obj) async {

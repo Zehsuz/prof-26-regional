@@ -1,4 +1,3 @@
-import 'package:dio/dio.dart';
 import 'package:net_service/net_service.dart';
 
 class MediaModel extends BaseModel {
