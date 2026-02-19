@@ -18,4 +18,10 @@ abstract interface class Repository {
     required String text,
 });
   Future<List<NoteModel>> getNotesList();
+  Future<NoteModel> updateNote({
+    required String user,
+    required String name,
+    required String text,
+    required String id,
+  });
 }

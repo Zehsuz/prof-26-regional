@@ -77,4 +77,18 @@ class Client implements Repository {
     );
     return NoteModel.fromJSONList(response.data['items']);
   }
+
+  @override
+  Future<NoteModel> updateNote({required String user,required String id, required String name, required String text}) async {
+    Response response = await _dio.patch(
+      '$_collectionsNotesEndpoint/records/$id',
+      options: _options,
+      data: {
+        'user': user,
+        'name': name,
+        'text': text,
+      },
+    );
+    return .fromJSON(response.data);
+  }
 }
