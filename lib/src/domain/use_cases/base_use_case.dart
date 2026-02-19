@@ -80,4 +80,14 @@ class BaseUseCase {
       onError: onError,
     );
   }
+  Future<void> getNotesList({
+    required Function(List<NoteModel>) onResponse,
+    required Function(String) onError,
+  }) async {
+    await request(
+      request: () => _client.getNotesList(),
+      onResponse: onResponse,
+      onError: onError,
+    );
+  }
 }

@@ -17,4 +17,5 @@ abstract interface class Repository {
     required String name,
     required String text,
 });
+  Future<List<NoteModel>> getNotesList();
 }
