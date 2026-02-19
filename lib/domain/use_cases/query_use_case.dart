@@ -16,13 +16,13 @@ class QueryUseCase extends BaseUseCase {
   }) async {
     final result = await _connectivity.checkConnectivity();
     if (result.contains(ConnectivityResult.none)) {
+      return await onError('Device not connected to any network!');
+    } else {
       return await super.request(
         request: request,
         onResponse: onResponse,
         onError: onError,
       );
-    } else {
-      return await onError('Device not connected to any network!');
     }
   }
 

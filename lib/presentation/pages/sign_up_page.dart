@@ -1,3 +1,5 @@
+import 'package:application/main.dart';
+import 'package:application/presentation/widgets/utils.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
@@ -104,7 +106,7 @@ class SignUpPage extends StatelessWidget {
                 SizedBox(
                   width: 336.w,
                   child: CustomButton(
-                    onPressed: () {},
+                    onPressed: _processSignUp,
                     type: .orange,
                     text: 'Зарегистрироваться',
                   ),
@@ -125,6 +127,18 @@ class SignUpPage extends StatelessWidget {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> _processSignUp() async {
+    await signUpUseCase.signup(
+      onResponse: (_) {
+        Get.close(2);
+      },
+      onError: (e) => showError(e),
+      email: _email.text,
+      password: _password.text,
+      passwordConfirm: _passwordConfirm.text,
     );
   }
 }

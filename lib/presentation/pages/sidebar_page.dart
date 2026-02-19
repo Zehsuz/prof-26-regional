@@ -16,14 +16,14 @@ class SideBarPage extends StatefulWidget {
 }
 
 class _SideBarPageState extends State<SideBarPage> {
-  String _countsNotes = 'n';
+  String _countsNotes = '';
   String _nameNote = sideBarUseCase.getNameNote;
 
   @override
   void initState() {
     super.initState();
     SchedulerBinding.instance.addPostFrameCallback(
-      (_) async => await getCountsNotes(),
+      (_) async => await _getCountsNotes(),
     );
   }
 
@@ -90,11 +90,11 @@ class _SideBarPageState extends State<SideBarPage> {
     );
   }
 
-  Future<void> getCountsNotes() async {
+  Future<void> _getCountsNotes() async {
     await sideBarUseCase.getNotesListLength(
-      onResponse: (res) {
+      onResponse: (result) {
         setState(() {
-          _countsNotes = res.toString();
+          _countsNotes = result.toString();
         });
       },
       onError: (e) => showError(e),

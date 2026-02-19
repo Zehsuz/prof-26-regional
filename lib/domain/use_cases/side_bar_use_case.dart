@@ -13,15 +13,17 @@ class SideBarUseCase {
     required Function(String) onError,
   }) async {
     if (_queryUseCase.lastAuth != null) {
-      return await _queryUseCase.getNotesList(
-        onResponse: (result) => result.length,
+      await _queryUseCase.getNotesList(
+        onResponse: (result) async {
+          return await onResponse(result.length);
+        },
         onError: onError,
       );
     } else {
       try {
-        await onResponse(_storage.notesList.length);
+        return await onResponse(_storage.notesList.length);
       } on Exception {
-        await onResponse(_storage.countsNotes);
+        return await onResponse(_storage.countsNotes);
       }
     }
   }
