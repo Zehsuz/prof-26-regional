@@ -45,5 +45,4 @@ abstract interface class Repository {
   Future<List<MediaModel>> getMediaList();
 
   Future<Uint8List> getMediaFile({required String id, required String file});
-
 }
