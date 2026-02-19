@@ -1,6 +1,8 @@
 import 'package:application/presentation/pages/settings_page.dart';
 import 'package:application/presentation/pages/sign_up_page.dart';
+import 'package:application/presentation/widgets/utils.dart';
 import 'package:flutter/material.dart';
+import 'package:flutter/scheduler.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ui_kit/ui_kit.dart';
@@ -14,8 +16,16 @@ class SideBarPage extends StatefulWidget {
 }
 
 class _SideBarPageState extends State<SideBarPage> {
-  String _countsNotes = sideBarUseCase.countNotes;
+  String _countsNotes = 'n';
   String _nameNote = sideBarUseCase.getNameNote;
+
+  @override
+  void initState() {
+    super.initState();
+    SchedulerBinding.instance.addPostFrameCallback(
+      (_) async => await getCountsNotes(),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -77,6 +87,17 @@ class _SideBarPageState extends State<SideBarPage> {
           ],
         ),
       ),
+    );
+  }
+
+  Future<void> getCountsNotes() async {
+    await sideBarUseCase.getNotesListLength(
+      onResponse: (res) {
+        setState(() {
+          _countsNotes = res.toString();
+        });
+      },
+      onError: (e) => showError(e),
     );
   }
 }

@@ -1,8 +1,14 @@
+import 'package:application/domain/use_cases/query_use_case.dart';
 import 'package:application/domain/use_cases/side_bar_use_case.dart';
 import 'package:application/presentation/widgets/app.dart';
+import 'package:dio/dio.dart';
 import 'package:flutter/material.dart';
 
-SideBarUseCase sideBarUseCase = SideBarUseCase();
+QueryUseCase queryUseCase = QueryUseCase(
+  dio: Dio(.new(baseUrl: 'http://188.127.227.228:8080/api')),
+);
+
+SideBarUseCase sideBarUseCase = SideBarUseCase(queryUseCase: queryUseCase);
 
 void main() {
   runApp(App());
