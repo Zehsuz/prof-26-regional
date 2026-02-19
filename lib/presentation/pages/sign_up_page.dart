@@ -3,6 +3,8 @@ import 'package:flutter_screenutil/flutter_screenutil.dart';
 import 'package:get/get.dart';
 import 'package:ui_kit/ui_kit.dart';
 
+import 'login_page.dart';
+
 class SignUpPage extends StatelessWidget {
   final _email = TextEditingController();
   final _password = TextEditingController();
@@ -109,7 +111,7 @@ class SignUpPage extends StatelessWidget {
                 ),
                 GestureDetector(
                   onTap: () {
-                    // Get.to(LoginPage());
+                    Get.to(LoginPage());
                   },
                   child: Text(
                     'Уже есть аккаунт?',
