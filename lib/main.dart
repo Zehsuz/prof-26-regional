@@ -13,7 +13,8 @@ QueryUseCase queryUseCase = QueryUseCase(
   dio: Dio(.new(baseUrl: 'http://188.127.227.228:8080/api')),
 );
 AiUseCase aiUseCase = AiUseCase(
-  apiKey: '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',
+  apiKey:
+      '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',
   dio: Dio(.new(baseUrl: 'https://openrouter.ai/api')),
 );
 
