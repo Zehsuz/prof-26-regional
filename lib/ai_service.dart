@@ -1,5 +1,4 @@
-/// A Calculator.
-class Calculator {
-  /// Returns [value] plus 1.
-  int addOne(int value) => value + 1;
-}
+export 'src/data/repository/repository.dart';
+export 'src/data/repository/client.dart';
+
+export 'src/domain/use_cases/base_use_case.dart';
