@@ -58,7 +58,7 @@ class SettingsPage extends StatelessWidget {
                 CustomButton(
                   type: .simple,
                   onPressed: () {
-                    // Get.to(SettingsAiPage());
+                    Get.to(SettingsAiPage());
                   },
                   text: 'Settings AI',
                 ),
