@@ -1,3 +1,4 @@
+import 'package:application/presentation/pages/settings_ai_page.dart';
 import 'package:application/presentation/pages/settings_profile_page.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter_screenutil/flutter_screenutil.dart';
@@ -44,13 +45,25 @@ class SettingsPage extends StatelessWidget {
                 ),
               ],
             ),
-            CustomButton(
-              type: .simple,
-              onPressed: () {
-                Get.to(SettingsProfilePage());
-              },
-              text: 'Profile settings',
-            ),
+            Column(
+              spacing: 10.h,
+              children: [
+                CustomButton(
+                  type: .simple,
+                  onPressed: () {
+                    Get.to(SettingsProfilePage());
+                  },
+                  text: 'Profile settings',
+                ),
+                CustomButton(
+                  type: .simple,
+                  onPressed: () {
+                    Get.to(SettingsAiPage());
+                  },
+                  text: 'Settings AI',
+                ),
+              ],
+            )
           ],
         ),
       ),

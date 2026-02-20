@@ -2,6 +2,7 @@ import 'package:net_service/net_service.dart';
 
 class Storage {
   int get countsNotes => 0;
+  String get token => 'null';
 
   List<NoteModel> get notesList => [
     .new(

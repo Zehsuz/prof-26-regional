@@ -9,6 +9,15 @@ packages:
       url: "https://pub.dev"
     source: hosted
     version: "93.0.0"
+  ai_service:
+    dependency: "direct main"
+    description:
+      path: "."
+      ref: ai_service
+      resolved-ref: "0d64f2f5190a9f7917fb4950658e6f94666bb586"
+      url: "https://gitea.intelligent-system.ru/PROF_RCH_MO_2026/participant_mo_11.git"
+    source: git
+    version: "0.0.1"
   analyzer:
     dependency: transitive
     description:

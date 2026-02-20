@@ -17,6 +17,10 @@ dependencies:
     git:
       url: https://gitea.intelligent-system.ru/PROF_RCH_MO_2026/participant_mo_11.git
       ref: net_service
+  ai_service:
+    git:
+      url: https://gitea.intelligent-system.ru/PROF_RCH_MO_2026/participant_mo_11.git
+      ref: ai_service
   flutter_screenutil: ^5.9.3
   get: ^4.7.3
   connectivity_plus: ^7.0.0
