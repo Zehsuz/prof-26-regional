@@ -3,5 +3,5 @@ abstract interface class Repository {
     required String model,
     required String message,
     required String apiKey,
-});
+  });
 }

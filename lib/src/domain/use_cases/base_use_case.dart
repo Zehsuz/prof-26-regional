@@ -39,8 +39,8 @@ class BaseUseCase {
     required String model,
   }) async {
     await request(
-     request: () =>
-           _client.aiRequest(model: model, message: message, apiKey: apiKey),
+      request: () =>
+          _client.aiRequest(model: model, message: message, apiKey: apiKey),
       onResponse: onResponse,
       onError: onError,
     );
